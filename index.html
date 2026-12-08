@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matteo Consentino Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: scheda tecnica. Ogni progetto è un foglio con cartiglio (tabella dati) in testa, come in una tavola di disegno. */
+:root{
+  --bg:#EDF0F2; --sheet:#F8F9FA; --ink:#14202B; --muted:#52616E; --line:#B9C3CC;
+  --accent:#1F4E8C; --signal:#C2410C; --slot:#E1E7EC;
+  --display:'Barlow Condensed','Arial Narrow',sans-serif;
+  --body:'IBM Plex Sans',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E151C; --sheet:#151F29; --ink:#E4EAF0; --muted:#97A5B2; --line:#2C3A47;
+  --accent:#7FB0E8; --signal:#F08A5D; --slot:#1B2733; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E151C; --sheet:#151F29; --ink:#E4EAF0; --muted:#97A5B2; --line:#2C3A47;
+  --accent:#7FB0E8; --signal:#F08A5D; --slot:#1B2733; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 3rem}
+.wrap{max-width:980px;margin:0 auto}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+
+header.top{padding-block:3rem 2rem;border-bottom:2px solid var(--ink)}
+header.top h1{font-size:clamp(2.8rem,9vw,5rem);font-weight:700;letter-spacing:-.01em}
+header.top .role{font-family:var(--display);font-size:clamp(1.3rem,3.4vw,1.8rem);color:var(--accent);margin:.4rem 0 1.2rem;font-weight:500}
+header.top p{max-width:62ch;margin:0 0 1.2rem}
+.contacts{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;font-family:var(--mono);font-size:.85rem}
+.todo{background:var(--slot);border:1px dashed var(--signal);padding:0 .4em;color:var(--signal)}
+
+nav.index{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;border-bottom:1px solid var(--line);margin-bottom:2.5rem}
+nav.index a{display:flex;flex-direction:column;gap:.2rem;padding:1rem 1rem 1rem 0;text-decoration:none;color:var(--ink);border-top:1px solid var(--line);min-width:0}
+nav.index a:hover b{color:var(--accent)}
+nav.index b{font-family:var(--display);font-size:1.25rem;font-weight:600;line-height:1.15}
+nav.index span{font-size:.85rem;color:var(--muted)}
+
+.sheet{background:var(--sheet);border:1px solid var(--line);margin-bottom:2.5rem}
+.sheet > .body{padding:clamp(1rem,3vw,2rem);display:grid;gap:1.6rem}
+.sheet-head{padding:clamp(1rem,3vw,2rem) clamp(1rem,3vw,2rem) 0}
+.sheet-head h2{font-size:clamp(1.9rem,5vw,2.8rem);margin-top:.3rem}
+.sheet-head .lead{max-width:64ch;margin:.8rem 0 0;color:var(--muted)}
+.cart{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--ink);margin:1.2rem clamp(1rem,3vw,2rem) 0}
+.cart div{padding:.55rem .8rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0;margin:0 -1px -1px 0}
+.cart dt{font:500 .68rem/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cart dd{margin:.15rem 0 0;font-size:.92rem;font-weight:500}
+.cart{margin-block-end:1px}
+h3{font-size:1.35rem;font-weight:600;color:var(--ink);border-top:1px solid var(--line);padding-top:.8rem}
+.body p{margin:0;max-width:68ch}
+.body ul{margin:0;padding-left:1.1rem;max-width:68ch}
+.body li{margin:.25rem 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.6rem}
+.cols>*{min-width:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.facts div{background:var(--sheet);padding:.8rem 1rem}
+.facts b{display:block;font-family:var(--display);font-size:2.1rem;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.facts b.sig{color:var(--signal)}
+.facts span{font-size:.82rem;color:var(--muted);line-height:1.3;display:block;margin-top:.3rem}
+figure{margin:0;min-width:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#fff}
+figcaption{font-size:.82rem;color:var(--muted);margin-top:.4rem;max-width:68ch}
+.gal{display:grid;gap:1rem}
+.slot{aspect-ratio:16/9;border:1.5px dashed var(--signal);background:var(--slot);display:grid;place-items:center;text-align:center;padding:1rem;color:var(--signal);font:500 .8rem/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{padding:.45rem .7rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font:500 .7rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--slot)}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:0}
+
+.bars{display:grid;gap:.45rem}
+.bar{display:grid;grid-template-columns:2.2rem 1fr;gap:.6rem;align-items:center}
+.bar .k{font:500 .85rem var(--mono)}
+.bar .t{display:grid;gap:3px}
+.bar i{display:flex;align-items:center;height:14px;font-style:normal}
+.bar i::before{content:"";display:block;height:100%;width:var(--w);background:var(--c)}
+.bar i em{font:500 .72rem/1 var(--mono);font-style:normal;margin-left:.4rem;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar .s{--c:var(--line)}
+.bar .f{--c:var(--accent)}
+.bar.min .f{--c:var(--signal)}
+.legend{display:flex;gap:1.2rem;flex-wrap:wrap;font:500 .75rem var(--mono);color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:.4rem;vertical-align:-1px;background:var(--c)}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem 2rem;padding-block:1rem 2rem;border-top:2px solid var(--ink)}
+.skills h2{grid-column:1/-1;font-size:2rem}
+.skills h3{border:0;padding:0;font-size:1.1rem;color:var(--accent)}
+.skills ul{list-style:none;padding:0;margin:.4rem 0 0}
+.skills li{padding:.25rem 0;border-bottom:1px solid var(--line);font-size:.92rem}
+footer{padding-block:1.5rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.doc{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;border:1px solid var(--accent);padding:.7rem 1rem}
+.doc a{font-weight:600}
+@media (min-width:760px){.gal.two{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+<header class="top">
+  <p class="mono">Portfolio · Ingegneria meccanica</p>
+  <h1>Matteo Consentino</h1>
+  <div class="role">Ingegnere meccanico · progettazione, verifica strutturale, materiali</div>
+  <p>Studi in Ingegneria Meccanica all'Università degli Studi di Bergamo. Qui trovi quattro lavori: una verifica a fatica di un albero, un assieme in Solid Edge, l'analisi di un'azienda produttrice di presse e una prova di trazione su giunti saldati in alluminio.</p>
+  <div class="contacts">
+    <span>Email matteoconsentino21@gmail.com</span>
+    <span><a href="https://www.linkedin.com/in/matteo-consentino-943097428/">LinkedIn</a></span>
+    <span>Monza (MB)</span>
+  </div>
+</header>
+
+<nav class="index" aria-label="Progetti">
+  <a href="#albero"><span class="mono">Calcolo</span><b>Albero con due ruote dentate</b><span>Verifica statica e a fatica, 10 sezioni</span></a>
+  <a href="#puleggia"><span class="mono">CAD</span><b>Supporto puleggia</b><span>Assieme di 13 pezzi in Solid Edge</span></a>
+  <a href="#lpbf"><span class="mono">Laboratorio</span><b>Giunti LPBF + FSW</b><span>Trazione su 8 provini con correlazione d'immagine</span></a>
+  <a href="#imv"><span class="mono">Organizzazione</span><b>Caso studio I.M.V. Presse</b><span>Sistema produttivo e layout di impianto</span></a>
+</nav>
+
+<!-- 1. ALBERO -->
+<article class="sheet" id="albero">
+  <div class="sheet-head">
+    <p class="mono">Progetto 1 · Costruzione di Macchine</p>
+    <h2>Albero con due ruote dentate a denti diritti: verifica statica e a fatica</h2>
+    <p class="lead">Un albero su due cuscinetti trasmette 220 N·m attraverso due ruote cilindriche. Ho calcolato le sollecitazioni in ogni sezione critica e verificato che l'albero regga sia al primo snervamento sia a fatica.</p>
+  </div>
+  <dl class="cart">
+    <div><dt>Corso</dt><dd>Costruzione di Macchine</dd></div>
+    <div><dt>Materiale</dt><dd>30NiCrMo3 · Rm 980 · Rp0,2 785 MPa</dd></div>
+    <div><dt>Strumenti</dt><dd>Excel, diagrammi di Haigh</dd></div>
+    <div><dt>Lavoro</dt><dd>Individuale</dd></div>
+  </dl>
+  <div class="body">
+    <div class="facts">
+      <div><b>220 N·m</b><span>momento torcente applicato</span></div>
+      <div><b>20°</b><span>angolo di pressione delle ruote</span></div>
+      <div><b class="sig">8,5</b><span>coefficiente di sicurezza a fatica minimo (sezione C)</span></div>
+      <div><b>19</b><span>coefficiente di sicurezza statico minimo (sezione E)</span></div>
+    </div>
+
+    <h3>Il problema</h3>
+    <p>L'albero è orizzontale, con una cerniera a sinistra (che regge anche il carico assiale) e un carrello a destra. Tra i due cuscinetti sono calettate la ruota 1 (Ø100) e la ruota 2 (Ø80). Il diametro cambia tra 40, 44 e 48 mm con raccordi R5 e R2, e ogni raccordo concentra le tensioni.</p>
+    <figure><img src="img/albero-schema.jpg" alt="Schema dell'albero con ruote dentate, quote e sezioni A, B, C, D, E, G, H, I, L, P" loading="lazy"><figcaption>Geometria dell'albero e sezioni di verifica (A, B, C, D, E, G, H, I, L, P).</figcaption></figure>
+
+    <h3>Metodo</h3>
+    <ul>
+      <li>Dal momento torcente ricavo le forze sulle ruote: tangenziali 4400 N e 5500 N, radiali 1601 N e 2002 N (Fr = Ft·tan 20°).</li>
+      <li>Calcolo le reazioni sui cuscinetti separatamente nel piano radiale e in quello tangenziale con le equazioni di equilibrio.</li>
+      <li>Traccio taglio, momento flettente e momento torcente e scelgo come punti critici le sezioni accanto a ogni forza e a ogni variazione di diametro.</li>
+      <li>Verifica statica con il criterio di Tresca: σeq = √[(K·σ)² + 4(K·τ)²], coefficiente SF = Rp0,2 / σeq.</li>
+      <li>Verifica a fatica con tensioni medie e alternate equivalenti, coefficienti di superficie, dimensione e carico, sensibilità all'intaglio q e Kf = 1 + q(Kt − 1). Limite ricavato con il diagramma di Haigh.</li>
+    </ul>
+    <figure><img src="img/albero-reazioni.jpg" alt="Schemi di carico e reazioni vincolari nei piani x-y e z-y" loading="lazy"><figcaption>Forze e reazioni vincolari nei due piani. Nel primo piano le reazioni valgono 1415 N e 2188 N, nel secondo 1523 N e 2623 N.</figcaption></figure>
+
+    <h3>Risultato: governa la fatica</h3>
+    <p>In ogni sezione il coefficiente di fatica è più basso di quello statico. Le sezioni C, E e G, a ridosso degli intagli delle ruote, sono le più cariche.</p>
+    <div class="bars" role="img" aria-label="Coefficienti di sicurezza statico e a fatica per sezione. Fatica minima in C con 8,5.">
+      <div class="legend"><span style="--c:var(--line)">Statico</span><span style="--c:var(--accent)">Fatica</span><span style="--c:var(--signal)">Minimo a fatica</span></div>
+      <div class="bar"><span class="k">B</span><div class="t"><i class="s" style="--w:56%"><em>146</em></i><i class="f" style="--w:24.6%"><em>64,0</em></i></div></div>
+      <div class="bar min"><span class="k">C</span><div class="t"><i class="s" style="--w:7.7%"><em>20</em></i><i class="f" style="--w:3.3%"><em>8,5</em></i></div></div>
+      <div class="bar"><span class="k">D</span><div class="t"><i class="s" style="--w:96.9%"><em>252</em></i><i class="f" style="--w:43.2%"><em>112,3</em></i></div></div>
+      <div class="bar"><span class="k">E</span><div class="t"><i class="s" style="--w:7.3%"><em>19</em></i><i class="f" style="--w:3.5%"><em>9,0</em></i></div></div>
+      <div class="bar"><span class="k">G</span><div class="t"><i class="s" style="--w:7.7%"><em>20</em></i><i class="f" style="--w:3.8%"><em>10,0</em></i></div></div>
+      <div class="bar"><span class="k">H</span><div class="t"><i class="s" style="--w:51.5%"><em>134</em></i><i class="f" style="--w:23.5%"><em>61,1</em></i></div></div>
+      <div class="bar"><span class="k">I</span><div class="t"><i class="s" style="--w:10.8%"><em>28</em></i><i class="f" style="--w:4.5%"><em>11,8</em></i></div></div>
+      <div class="bar"><span class="k">L</span><div class="t"><i class="s" style="--w:34.2%"><em>89</em></i><i class="f" style="--w:15%"><em>38,9</em></i></div></div>
+    </div>
+    <p class="mono">Scala comune 0 – 260. Le sezioni A e P non sono caricate.</p>
+
+    <div class="tablewrap"><table>
+      <thead><tr><th>Sez.</th><th>x [mm]</th><th>Mf [N·mm]</th><th>Mt [N·mm]</th><th>σeq [MPa]</th><th>SF statico</th><th>SF fatica</th></tr></thead>
+      <tbody>
+        <tr><td>B</td><td>18</td><td>18 710</td><td>0</td><td>5,39</td><td>146</td><td>64,0</td></tr>
+        <tr><td>C</td><td>99</td><td>187 099</td><td>0</td><td>38,74</td><td>20</td><td>8,5</td></tr>
+        <tr><td>D</td><td>111</td><td>212 046</td><td>220 000</td><td>3,11</td><td>252</td><td>112,3</td></tr>
+        <tr><td>E</td><td>123</td><td>186 520</td><td>220 000</td><td>40,78</td><td>19</td><td>9,0</td></tr>
+        <tr><td>G</td><td>203</td><td>167 747</td><td>220 000</td><td>38,86</td><td>20</td><td>10,0</td></tr>
+        <tr><td>H</td><td>217</td><td>194 714</td><td>220 000</td><td>5,85</td><td>134</td><td>61,1</td></tr>
+        <tr><td>I</td><td>231</td><td>146 893</td><td>0</td><td>27,91</td><td>28</td><td>11,8</td></tr>
+        <tr><td>L</td><td>265</td><td>30 758</td><td>0</td><td>8,86</td><td>89</td><td>38,9</td></tr>
+      </tbody></table></div>
+
+    <h3>Conclusione</h3>
+    <p>L'albero è sicuro in tutti i punti: nessun coefficiente scende sotto 1, e il minimo a fatica è 8,5. Con margini così larghi il diametro potrebbe essere ridotto, e il passo successivo sarebbe ottimizzare i raccordi nelle sezioni C ed E.</p>
+  </div>
+</article>
+
+<!-- 2. PULEGGIA -->
+<article class="sheet" id="puleggia">
+  <div class="sheet-head">
+    <p class="mono">Progetto 2 · CAD e assiemi</p>
+    <h2>Supporto puleggia: assieme in Solid Edge</h2>
+    <p class="lead">Una puleggia a gola trapezia ruota su un perno fisso, sostenuto da due montanti avvitati a una base. Ho modellato le otto parti e le ho assemblate con i vincoli di posizione e le tolleranze di accoppiamento della specifica.</p>
+  </div>
+  <dl class="cart">
+    <div><dt>Strumento</dt><dd>Solid Edge, assieme (.asm)</dd></div>
+    <div><dt>Componenti</dt><dd>8 posizioni, 13 pezzi</dd></div>
+    <div><dt>Tipo</dt><dd>Esercizio su specifica</dd></div>
+    <div><dt>Unità</dt><dd>mm</dd></div>
+  </dl>
+  <div class="body">
+    <div class="gal two">
+      <figure><img src="img/puleggia-render.jpg" alt="Render dell'assieme del supporto puleggia" loading="lazy"><figcaption>Assieme completo: base, due montanti, puleggia con boccola, perno e quattro viti.</figcaption></figure>
+      <figure><img src="img/puleggia-esplosa.jpg" alt="Vista esplosa del supporto puleggia" loading="lazy"><figcaption>Vista esplosa: rondelle distanziali, puleggia, montanti, viti, base e perno.</figcaption></figure>
+    </div>
+
+    <h3>Distinta</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Pos.</th><th style="text-align:left">Parte</th><th>Q.tà</th><th style="text-align:left">Materiale</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td style="text-align:left">Base 120 × 60 × 10</td><td>1</td><td style="text-align:left">S235</td></tr>
+        <tr><td>2</td><td style="text-align:left">Montante con testa R20</td><td>2</td><td style="text-align:left">S235</td></tr>
+        <tr><td>3</td><td style="text-align:left">Puleggia Ø50 con gola a V 40°</td><td>1</td><td style="text-align:left">EN AW-6082</td></tr>
+        <tr><td>4</td><td style="text-align:left">Boccola Ø16 p6 / Ø12 F7</td><td>1</td><td style="text-align:left">Bronzo</td></tr>
+        <tr><td>5</td><td style="text-align:left">Perno Ø12 h6 con gola per anello</td><td>1</td><td style="text-align:left">C45</td></tr>
+        <tr><td>6</td><td style="text-align:left">Rondella distanziale</td><td>2</td><td style="text-align:left">Acciaio</td></tr>
+        <tr><td>7</td><td style="text-align:left">Vite M6×16 ISO 4762</td><td>4</td><td style="text-align:left">8.8</td></tr>
+        <tr><td>8</td><td style="text-align:left">Anello elastico DIN 471 per albero 12</td><td>1</td><td style="text-align:left">Acciaio per molle</td></tr>
+      </tbody></table></div>
+
+    <div class="cols">
+      <div>
+        <h3>Come l'ho montato</h3>
+        <ul>
+          <li>Base bloccata con <b>Ground</b>.</li>
+          <li>Montanti con <b>Mate</b> sulla faccia inferiore e <b>Axial Align</b> sui fori M6; facce interne a 24 mm.</li>
+          <li>Sottoassieme puleggia + boccola, poi posizionato tra i montanti con rotazione libera.</li>
+          <li>Rondelle ai lati della puleggia, perno inserito fino alla sottotesta, anello elastico nella gola.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Controlli di quote</h3>
+        <ul>
+          <li>Distanza esterna tra le facce dei montanti: 48 mm</li>
+          <li>Gioco assiale totale: 0,2 mm</li>
+          <li>Distanza puleggia–base: 15 mm</li>
+          <li>Interferenze solo dove attese: filetti semplificati e accoppiamenti forzati</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+<!-- 3. LPBF FSW -->
+<article class="sheet" id="lpbf">
+  <div class="sheet-head">
+    <p class="mono">Progetto 3 · Science and Technology of Light Alloys</p>
+    <h2>Prove di trazione su giunti FSW tra AlSi10Mg stampato e AA6061</h2>
+    <p class="lead">Per applicazioni su veicoli leggeri si salda per attrito (FSW) una lega stampata a letto di polvere (LPBF) con una lega da lavorazione plastica. Ho testato otto provini per capire come si comportano i giunti e che effetto ha un trattamento termico dopo la saldatura.</p>
+  </div>
+  <dl class="cart">
+    <div><dt>Materiali</dt><dd>AlSi10Mg (LPBF) + AA6061</dd></div>
+    <div><dt>Norma</dt><dd>UNI EN ISO 6892-1:2016</dd></div>
+    <div><dt>Strumenti</dt><dd>Galdabini, ARAMIS DIC</dd></div>
+    <div><dt>Tipo</dt><dd>Relazione di laboratorio</dd></div>
+  </dl>
+  <div class="body">
+    <p class="doc"><a href="docs/Presentazione_LPBF_FSW.pdf">Apri la presentazione completa (PDF)</a><span class="mono">15 slide · in inglese</span></p>
+    <div class="facts">
+      <div><b>8</b><span>provini testati</span></div>
+      <div><b>3</b><span>famiglie: eterogenei, eterogenei trattati, omogenei</span></div>
+      <div><b>T6</b><span>530 °C per 6 h, tempra in acqua, invecchiamento a 160 °C per 6 h</span></div>
+    </div>
+    <figure><img src="img/lpbf-provini.jpg" alt="Provini: AA6061 con AlSi10Mg, con e senza trattamento, e AlSi10Mg con AlSi10Mg" loading="lazy"><figcaption>Quattro provini eterogenei, due eterogenei trattati termicamente, due omogenei.</figcaption></figure>
+
+    <h3>Metodo</h3>
+    <ul>
+      <li>Prove di trazione con macchina universale Galdabini secondo UNI EN ISO 6892-1:2016.</li>
+      <li>Campo di deformazione misurato con correlazione digitale d'immagine (ARAMIS), che mostra dove si concentra la deformazione lungo il provino.</li>
+      <li>Osservazione ottica delle superfici e delle fratture.</li>
+    </ul>
+
+    <h3>Risultati</h3>
+    <p>I valori sono letti dai grafici tensione-deformazione della relazione, quindi sono approssimati.</p>
+    <div class="facts">
+      <div><b>~210 MPa</b><span>omogenei: picco di tensione, deformazione a rottura fino a circa 6,6 %</span></div>
+      <div><b>~190 MPa</b><span>eterogenei non trattati: picco fra 190 e 197 MPa, rottura intorno al 6 %</span></div>
+      <div><b class="sig">~140 MPa</b><span>eterogenei trattati: rottura sotto lo 0,5 % di deformazione</span></div>
+    </div>
+    <div class="gal">
+      <figure><img src="img/lpbf-omogenei.jpg" alt="Curve tensione-deformazione dei provini omogenei e mappa DIC" loading="lazy"><figcaption>Omogenei (provini 7 e 8): il picco di deformazione è a circa 20,7 mm, vicino alla zona saldata.</figcaption></figure>
+      <figure><img src="img/lpbf-eterogenei.jpg" alt="Curve tensione-deformazione dei provini eterogenei e mappa DIC" loading="lazy"><figcaption>Eterogenei non trattati (provini 1–4): la deformazione si concentra a circa 10 mm, lontano dal cordone.</figcaption></figure>
+      <figure><img src="img/lpbf-trattati.jpg" alt="Curve dei provini eterogenei trattati termicamente" loading="lazy"><figcaption>Eterogenei trattati (provini 5 e 6): comportamento fragile.</figcaption></figure>
+    </div>
+    <div class="gal two">
+      <figure><img src="img/lpbf-difetti.jpg" alt="Cricche superficiali sui provini 5 e 6" loading="lazy"><figcaption>I provini trattati mostravano già difetti superficiali evidenti.</figcaption></figure>
+      <figure><img src="img/lpbf-fratture.jpg" alt="Confronto delle superfici di frattura dei provini 4, 5 e 7" loading="lazy"><figcaption>Superfici di frattura dei provini 4, 5 e 7.</figcaption></figure>
+    </div>
+
+    <h3>Conclusioni</h3>
+    <ul>
+      <li>I giunti omogenei si comportano meglio degli altri.</li>
+      <li>I provini trattati termicamente vanno peggio. I difetti superficiali possono aver favorito la rottura fragile; con soli due provini non posso separare l'effetto del trattamento da quello dei difetti.</li>
+      <li>Nei giunti omogenei la zona di massima deformazione cade molto più vicino alla saldatura che negli eterogenei.</li>
+    </ul>
+  </div>
+</article>
+
+<!-- 4. IMV -->
+<article class="sheet" id="imv">
+  <div class="sheet-head">
+    <p class="mono">Progetto 4 · Caso studio aziendale</p>
+    <h2>I.M.V. Presse: sistema produttivo e layout di impianto</h2>
+    <p class="lead">Analisi di un costruttore di presse meccaniche di Villasanta (MB), fondato nel 1934: come produce, cosa fa internamente e cosa acquista, e come riorganizzare gli spazi dello stabilimento.</p>
+  </div>
+  <dl class="cart">
+    <div><dt>Azienda</dt><dd>I.M.V. Presse Srl</dd></div>
+    <div><dt>Dimensione</dt><dd>circa 40 addetti, turno unico</dd></div>
+  </dl>
+  <div class="body">
+    <p class="doc"><a href="docs/Caso_studio_IMV_Presse.pdf">Apri la presentazione completa (PDF)</a><span class="mono">15 slide · in italiano</span></p>
+    <div class="cols">
+      <div>
+        <h3>Cosa ho analizzato</h3>
+        <ul>
+          <li><b>Prodotto:</b> presse per sinterizzare e calibrare polveri a caldo, per stampaggio a caldo e per deformazione di lamiera, usate in automotive, aerospaziale ed elettrodomestico.</li>
+          <li><b>Sistema produttivo:</b> produzione su commessa singola, classificata Engineer To Order.</li>
+          <li><b>Processo:</b> dodici fasi, dalla progettazione alla messa in opera.</li>
+          <li><b>Make or buy:</b> in casa lavorazioni meccaniche di grandi componenti e impiantistica; all'esterno componenti secondari, trattamenti termici e materie prime.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Criticità emerse</h3>
+        <ul>
+          <li>Carenza di profili tecnici specializzati, con un ufficio tecnico sottodimensionato.</li>
+          <li>Pressione competitiva dalla Cina: volumi molto più alti per azienda e tempi di sviluppo più rapidi.</li>
+          <li>Domanda concentrata all'estero, con il 70–80 % dei clienti in Europa.</li>
+        </ul>
+      </div>
+    </div>
+    <figure><img src="img/imv-processo.jpg" alt="Flusso del processo produttivo in dodici fasi" loading="lazy"><figcaption>Flusso produttivo: progettazione, acquisto materie prime, carpenteria, lavorazioni interne, dentatura, trattamenti termici, montaggio meccanico, impiantistica, programmazione PLC, collaudo, trasporto, messa in opera.</figcaption></figure>
+
+    <h3>Layout: prima e dopo</h3>
+    <div class="gal two">
+      <figure><img src="img/imv-layout-attuale.jpg" alt="Layout attuale dello stabilimento" loading="lazy"><figcaption>Layout attuale.</figcaption></figure>
+      <figure><img src="img/imv-layout-ottimizzato.jpg" alt="Layout ottimizzato con ingresso fornitori e zona di spedizione separati" loading="lazy"><figcaption>Layout ottimizzato: ingresso fornitori e zona di spedizione ai due lati, flusso unico attraverso i reparti.</figcaption></figure>
+    </div>
+  </div>
+</article>
+
+<section class="skills" aria-label="Competenze">
+  <h2>Cosa so fare</h2>
+  <div><h3>Progettazione</h3><ul><li>Verifica statica e a fatica di alberi</li><li>Concentrazione delle tensioni e Haigh</li><li>Tolleranze e accoppiamenti</li></ul></div>
+  <div><h3>CAD</h3><ul><li>Solid Edge: parti e assiemi</li><li>Vincoli Ground, Mate, Axial Align</li><li>Layout 2D di impianto</li></ul></div>
+  <div><h3>Materiali e prove</h3><ul><li>Trazione secondo ISO 6892-1</li><li>Correlazione d'immagine (DIC)</li><li>Leghe leggere, LPBF, FSW, trattamento T6</li></ul></div>
+  <div><h3>Industria</h3><ul><li>Sistemi produttivi e make or buy</li><li>Layout e flussi</li></ul></div>
+</section>
+
+<footer>
+  <p>Relazioni complete su richiesta. Email matteoconsentino21@gmail.com · <a href="https://www.linkedin.com/in/matteo-consentino-943097428/">LinkedIn</a></p>
+</footer>
+</div>
+
+</body>
+</html>
